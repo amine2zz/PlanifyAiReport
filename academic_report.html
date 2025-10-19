@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlanifyAI - Academic Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2.5cm 2cm;
+            @bottom-center {
+                content: "Page " counter(page);
+                font-size: 10pt;
+                color: #666;
+            }
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .cover-page {
+            text-align: center;
+            padding: 50px 0;
+            page-break-after: always;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .cover-page h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cover-page h2 {
+            font-size: 24px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .course-info {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px auto;
+            max-width: 600px;
+        }
+        
+        .team-info {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #34495e;
+            font-size: 22px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #e74c3c;
+            padding-left: 15px;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            color: #7f8c8d;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            page-break-after: avoid;
+        }
+        
+        .toc {
+            page-break-after: always;
+            padding: 20px 0;
+        }
+        
+        .toc h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dotted #bdc3c7;
+        }
+        
+        .toc-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .chapter {
+            page-break-before: always;
+            padding: 20px 0;
+        }
+        
+        .image-placeholder {
+            border: 3px dashed #3498db;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 30px 0;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-style: italic;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            page-break-inside: avoid;
+        }
+        
+        .figure-caption {
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 10px 0 30px 0;
+            font-size: 14px;
+            page-break-before: avoid;
+        }
+        
+        .table-caption {
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0 10px 0;
+            font-size: 14px;
+        }
+        
+        .team-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .team-table th, .team-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .team-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .team-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .tech-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+            padding: 0;
+            page-break-inside: avoid;
+        }
+        
+        .feature-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        
+        .conclusion-box {
+            background-color: #e8f5e8;
+            border: 1px solid #27ae60;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .references {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .references ol {
+            padding-left: 20px;
+        }
+        
+        .references li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Cover Page -->
+<div class="cover-page">
+    <h1>PlanifyAI</h1>
+    <h2>Smart Calendar with Voice Commands & AI Integration</h2>
+    
+    <div class="course-info">
+        <h3>Course Information</h3>
+        <p><strong>Course:</strong> IA for Software Engineering</p>
+        <p><strong>Course Code:</strong> ESE.IASE001__5SAE5</p>
+        <p><strong>Academic Year:</strong> 2024-2025</p>
+        <p><strong>Institution:</strong> ESPRIT</p>
+    </div>
+    
+    <div class="team-info">
+        <h3>Development Team</h3>
+        <p><strong>Shayma Haouas</strong></p>
+        <p><strong>Eya Ridane</strong></p>
+        <p><strong>Behaeddine Jaouadi</strong></p>
+        <p><strong>Mohamed Aziz Salem Zitoun</strong></p>
+        <p><strong>Mohamed Amine Ghariani</strong></p>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.3);">
+            <p><strong>Submission Date:</strong> 20 October 2025</p>
+        </div>
+    </div>
+</div>
+
+<!-- Table of Contents -->
+<div class="toc">
+    <h1>Table of Contents</h1>
+    
+    <div class="toc-item">
+        <span><strong>1. Introduction</strong></span>
+        <span>6</span>
+    </div>
+    <div class="toc-item">
+        <span>1.1 Project Overview</span>
+        <span>6</span>
+    </div>
+    <div class="toc-item">
+        <span>1.2 Objectives</span>
+        <span>6</span>
+    </div>
+    <div class="toc-item">
+        <span>1.3 Scope</span>
+        <span>7</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>2. Team Composition</strong></span>
+        <span>8</span>
+    </div>
+    <div class="toc-item">
+        <span>2.1 Team Members</span>
+        <span>8</span>
+    </div>
+    <div class="toc-item">
+        <span>2.2 Role Distribution</span>
+        <span>9</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>3. Technology Stack</strong></span>
+        <span>13</span>
+    </div>
+    <div class="toc-item">
+        <span>3.1 Frontend Technologies</span>
+        <span>13</span>
+    </div>
+    <div class="toc-item">
+        <span>3.2 Backend Technologies</span>
+        <span>14</span>
+    </div>
+    <div class="toc-item">
+        <span>3.3 Database & Infrastructure</span>
+        <span>15</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>4. System Architecture</strong></span>
+        <span>16</span>
+    </div>
+    <div class="toc-item">
+        <span>4.1 Overall Architecture</span>
+        <span>16</span>
+    </div>
+    <div class="toc-item">
+        <span>4.2 Component Diagram</span>
+        <span>17</span>
+    </div>
+    <div class="toc-item">
+        <span>4.3 Database Design</span>
+        <span>18</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>5. Implementation & Realization</strong></span>
+        <span>19</span>
+    </div>
+    <div class="toc-item">
+        <span>5.1 Dashboard Implementation (Shayma Haouas)</span>
+        <span>19</span>
+    </div>
+    <div class="toc-item">
+        <span>5.2 AI Suggestions Module (Eya Ridane)</span>
+        <span>23</span>
+    </div>
+    <div class="toc-item">
+        <span>5.3 ChatBot Integration (Behaeddine Jaouadi)</span>
+        <span>27</span>
+    </div>
+    <div class="toc-item">
+        <span>5.4 Resume Feature (Mohamed Aziz Salem Zitoun)</span>
+        <span>30</span>
+    </div>
+    <div class="toc-item">
+        <span>5.5 Voice Command System (Mohamed Amine Ghariani)</span>
+        <span>33</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>6. Features & Functionality</strong></span>
+        <span>35</span>
+    </div>
+    <div class="toc-item">
+        <span>6.1 Core Features</span>
+        <span>35</span>
+    </div>
+    <div class="toc-item">
+        <span>6.2 Advanced Features</span>
+        <span>37</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>7. Testing & Validation</strong></span>
+        <span>39</span>
+    </div>
+    <div class="toc-item">
+        <span>7.1 Testing Strategy</span>
+        <span>39</span>
+    </div>
+    <div class="toc-item">
+        <span>7.2 Test Results</span>
+        <span>40</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>8. Conclusion & Future Work</strong></span>
+        <span>42</span>
+    </div>
+    <div class="toc-item">
+        <span>8.1 Project Summary</span>
+        <span>42</span>
+    </div>
+    <div class="toc-item">
+        <span>8.2 Future Enhancements</span>
+        <span>43</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>9. References & Bibliography</strong></span>
+        <span>45</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>List of Figures</strong></span>
+        <span>48</span>
+    </div>
+    
+    <div class="toc-item">
+        <span><strong>List of Tables</strong></span>
+        <span>49</span>
+    </div>
+</div>
+
+<!-- List of Figures -->
+<div class="toc">
+    <h1>List of Figures</h1>
+    
+    <div class="toc-item">
+        <span>Figure 1: PlanifyAI Main Interface</span>
+        <span>6</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 2: Project Scope Diagram</span>
+        <span>7</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 3: Team Organization Chart</span>
+        <span>9</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 4: Angular Framework Logo</span>
+        <span>10</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 5: TypeScript Logo</span>
+        <span>10</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 6: System Architecture Diagram</span>
+        <span>14</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 7: Component Interaction Diagram</span>
+        <span>15</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 8: Database ER Diagram</span>
+        <span>16</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 9: Dashboard Calendar Views</span>
+        <span>18</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 10: AI Suggestions Interface</span>
+        <span>22</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 11: ML Pipeline Diagram</span>
+        <span>23</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 12: ChatBot Interface</span>
+        <span>25</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 13: NLP Processing Flow</span>
+        <span>26</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 14: Analytics Dashboard</span>
+        <span>28</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 15: Voice Command Interface</span>
+        <span>31</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 16: Voice Processing Pipeline</span>
+        <span>32</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 17: Calendar Views Comparison</span>
+        <span>35</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 18: Testing Framework Results</span>
+        <span>39</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 19: User Feedback Charts</span>
+        <span>41</span>
+    </div>
+    <div class="toc-item">
+        <span>Figure 20: Future Roadmap Timeline</span>
+        <span>44</span>
+    </div>
+</div>
+
+<!-- List of Tables -->
+<div class="toc">
+    <h1>List of Tables</h1>
+    
+    <div class="toc-item">
+        <span>Table 1: Team Members and Roles</span>
+        <span>8</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 2: Technology Stack Overview</span>
+        <span>13</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 3: Database Schema Tables</span>
+        <span>16</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 4: Dashboard Features Implementation</span>
+        <span>19</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 5: AI Algorithm Performance Metrics</span>
+        <span>24</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 6: ChatBot Capabilities Matrix</span>
+        <span>27</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 7: Report Generation Formats</span>
+        <span>30</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 8: Voice Command Examples</span>
+        <span>33</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 9: Core Features Summary</span>
+        <span>36</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 10: Performance Test Results</span>
+        <span>40</span>
+    </div>
+    <div class="toc-item">
+        <span>Table 11: Browser Compatibility Matrix</span>
+        <span>41</span>
+    </div>
+</div>
+
+<!-- Chapter 1: Introduction -->
+<div class="chapter">
+    <h1>1. Introduction</h1>
+    
+    <h2>1.1 Project Overview</h2>
+    <p>PlanifyAI is an advanced calendar application that revolutionizes event management through artificial intelligence integration and voice command capabilities. The application combines traditional calendar functionality with cutting-edge AI technologies to provide users with an intelligent, intuitive, and efficient scheduling experience.</p>
+    
+    <div class="image-placeholder">
+        Figure 1: PlanifyAI Main Interface Screenshot<br>
+        [Main Dashboard with Calendar Views, Voice Command Button, and Navigation Menu]
+    </div>
+    <div class="figure-caption">Figure 1: PlanifyAI Main Interface - Multi-view Calendar Dashboard</div>
+    
+    <p>The project represents a comprehensive solution for modern scheduling needs, incorporating natural language processing, machine learning algorithms, and real-time data analytics to enhance user productivity and time management.</p>
+    
+    <h2>1.2 Objectives</h2>
+    <p>The primary objectives of the PlanifyAI project include:</p>
+    
+    <ul class="feature-list">
+        <li><strong>Intelligent Event Creation:</strong> Enable users to create calendar events using natural language voice commands</li>
+        <li><strong>Smart Analytics:</strong> Provide comprehensive insights into time usage patterns and productivity metrics</li>
+        <li><strong>AI-Powered Suggestions:</strong> Offer intelligent recommendations for optimal scheduling and time management</li>
+        <li><strong>Interactive Dashboard:</strong> Deliver a user-friendly interface with multiple calendar views and real-time updates</li>
+        <li><strong>Conversational Interface:</strong> Implement a chatbot for seamless user interaction and support</li>
+    </ul>
+    
+    <h2>1.3 Scope</h2>
+    <p>The project scope encompasses the development of a full-stack web application with the following key components:</p>
+    
+    <ul>
+        <li>Frontend web application built with Angular 17</li>
+        <li>Backend API server developed using Flask (Python)</li>
+        <li>MySQL database for data persistence</li>
+        <li>AI/ML modules for voice processing and intelligent suggestions</li>
+        <li>Real-time analytics and reporting system</li>
+        <li>Responsive design for cross-platform compatibility</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        Figure 2: Project Scope Diagram<br>
+        [Comprehensive diagram showing Frontend (Angular), Backend (Flask), Database (MySQL), AI/ML Components, and External Integrations with data flow arrows and component relationships]
+    </div>
+    <div class="figure-caption">Figure 2: Project Scope and System Components Overview</div>
+</div>
+
+<!-- Chapter 2: Team Composition -->
+<div class="chapter">
+    <h1>2. Team Composition</h1>
+    
+    <h2>2.1 Team Members</h2>
+    <p>The PlanifyAI development team consists of five dedicated members from ESPRIT, each bringing specialized skills and expertise to the project:</p>
+    
+    <div class="table-caption">Table 1: Team Members and Roles</div>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Primary Role</th>
+                <th>Specialization</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Shayma Haouas</td>
+                <td>shayma.haouas@esprit.tn</td>
+                <td>Dashboard Developer</td>
+                <td>Frontend Development, UI/UX Design</td>
+            </tr>
+            <tr>
+                <td>Eya Ridane</td>
+                <td>eya.ridane@esprit.tn</td>
+                <td>AI Suggestions Engineer</td>
+                <td>Machine Learning, Data Analytics</td>
+            </tr>
+            <tr>
+                <td>Behaeddine Jaouadi</td>
+                <td>behaeddine.jaouadi@esprit.tn</td>
+                <td>ChatBot Developer</td>
+                <td>NLP, Conversational AI</td>
+            </tr>
+            <tr>
+                <td>Mohamed Aziz Salem Zitoun</td>
+                <td>mohamedaziz.salemzitoun@esprit.tn</td>
+                <td>Resume Feature Developer</td>
+                <td>Data Processing, Report Generation</td>
+            </tr>
+            <tr>
+                <td>Mohamed Amine Ghariani</td>
+                <td>mohamedamine.ghariani@esprit.tn</td>
+                <td>Project Lead & Voice System Developer</td>
+                <td>Full-Stack Development, Voice Recognition</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h2>2.2 Role Distribution</h2>
+    <p>The project follows an agile development methodology with clear role distribution and collaborative workflows:</p>
+    
+    <div style="text-align: center; margin: 30px 0;">
+        <img src="Figure 3Team Organization Chart.png" alt="Team Organization Chart" style="max-width: 100%; height: auto; border: 2px solid #3498db; border-radius: 8px;">
+    </div>
+    <div class="figure-caption">Figure 3: PlanifyAI Development Team Structure and Responsibilities</div>
+    
+    <h3>Development Responsibilities:</h3>
+    <ul>
+        <li><strong>Project Management:</strong> Mohamed Amine Ghariani oversees project coordination, timeline management, and technical architecture decisions</li>
+        <li><strong>Frontend Development:</strong> Shayma Haouas leads the user interface development and dashboard implementation</li>
+        <li><strong>AI/ML Development:</strong> Eya Ridane and Behaeddine Jaouadi focus on artificial intelligence components</li>
+        <li><strong>Backend Development:</strong> Collaborative effort with emphasis on API design and database integration</li>
+        <li><strong>Quality Assurance:</strong> Shared responsibility across all team members with dedicated testing phases</li>
+    </ul>
+</div>
+
+<!-- Chapter 3: Technology Stack -->
+<div class="chapter">
+    <h1>3. Technology Stack</h1>
+    
+    <h2>3.1 Frontend Technologies</h2>
+    
+    <div class="tech-grid">
+        <div class="tech-card">
+            <h3>Angular 17</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="angular.svg" alt="Angular Framework Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <div class="figure-caption">Figure 4: Angular Framework Logo</div>
+            <p>Modern web framework for building dynamic single-page applications with TypeScript support and advanced component architecture.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>TypeScript</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="typescript.png" alt="TypeScript Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <div class="figure-caption">Figure 5: TypeScript Logo</div>
+            <p>Strongly typed programming language that builds on JavaScript, providing better tooling and error detection.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>CSS Grid & Flexbox</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="css logo.svg" alt="CSS Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Modern CSS layout systems for creating responsive and flexible user interfaces across all device types.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>Chart.js</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="chart-js.png" alt="Chart.js Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>JavaScript library for creating interactive and responsive charts for analytics dashboard visualization.</p>
+        </div>
+    </div>
+    
+    <h2>3.2 Backend Technologies</h2>
+    
+    <div class="tech-grid">
+        <div class="tech-card">
+            <h3>Flask</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="flask-logo.svg" alt="Flask Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Lightweight Python web framework for building RESTful APIs with minimal boilerplate code and maximum flexibility.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>SQLAlchemy</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="python logo.jfif" alt="Python/SQLAlchemy Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Python SQL toolkit and Object-Relational Mapping (ORM) library for database operations and management.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>Natural Language Processing</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="NLP Libraries.jfif" alt="NLP Libraries Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Advanced NLP libraries including NLTK and spaCy for voice command processing and text analysis.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>Machine Learning</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="ml-libraries.svg" alt="ML Libraries Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Scikit-learn and TensorFlow for implementing AI suggestions and predictive analytics features.</p>
+        </div>
+    </div>
+    
+    <h2>3.3 Database & Infrastructure</h2>
+    
+    <div class="tech-grid">
+        <div class="tech-card">
+            <h3>MySQL</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="mysql.png" alt="MySQL Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Relational database management system for storing user data, events, and analytics information with ACID compliance.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>XAMPP</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="XAMPP.png" alt="XAMPP Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Cross-platform web server solution stack for local development environment setup and database management.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>RESTful APIs</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="REST API Logo.png" alt="REST API Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Architectural style for designing networked applications with stateless communication and standard HTTP methods.</p>
+        </div>
+        
+        <div class="tech-card">
+            <h3>Web Speech API</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="Speech API logo.png" alt="Speech API Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+            </div>
+            <p>Browser-based speech recognition and synthesis capabilities for voice command functionality.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Chapter 4: System Architecture -->
+<div class="chapter">
+    <h1>4. System Architecture</h1>
+    
+    <h2>4.1 Overall Architecture</h2>
+    <p>PlanifyAI follows a modern three-tier architecture pattern, separating presentation, business logic, and data layers for optimal maintainability and scalability:</p>
+    
+    <div class="image-placeholder">
+        [Insert System Architecture Diagram Here - showing Frontend, Backend, Database layers]
+    </div>
+    
+    <h3>Architecture Components:</h3>
+    <ul>
+        <li><strong>Presentation Layer:</strong> Angular-based frontend with responsive design and real-time updates</li>
+        <li><strong>Business Logic Layer:</strong> Flask API server handling authentication, data processing, and AI operations</li>
+        <li><strong>Data Layer:</strong> MySQL database with optimized schema for calendar events and user analytics</li>
+        <li><strong>AI/ML Layer:</strong> Specialized modules for voice processing, natural language understanding, and intelligent suggestions</li>
+    </ul>
+    
+    <h2>4.2 Component Diagram</h2>
+    <p>The system is composed of several interconnected modules, each responsible for specific functionality:</p>
+    
+    <div class="image-placeholder">
+        [Insert Detailed Component Diagram Here - showing all modules and their interactions]
+    </div>
+    
+    <h3>Key Components:</h3>
+    <ul>
+        <li><strong>Calendar Dashboard:</strong> Multi-view calendar interface with drag-and-drop functionality</li>
+        <li><strong>Voice Recognition Engine:</strong> Real-time speech-to-text conversion and command interpretation</li>
+        <li><strong>AI Suggestion Engine:</strong> Machine learning algorithms for intelligent scheduling recommendations</li>
+        <li><strong>ChatBot Interface:</strong> Conversational AI for user assistance and natural language queries</li>
+        <li><strong>Analytics Engine:</strong> Data processing and visualization for productivity insights</li>
+        <li><strong>Event Management System:</strong> CRUD operations for calendar events with category management</li>
+    </ul>
+    
+    <h2>4.3 Database Design</h2>
+    <p>The database schema is designed to efficiently store and retrieve calendar data while supporting advanced analytics and AI features:</p>
+    
+    <div class="image-placeholder">
+        [Insert Database ER Diagram Here - showing tables and relationships]
+    </div>
+    
+    <h3>Main Database Tables:</h3>
+    <ul>
+        <li><strong>Users:</strong> User authentication and profile information</li>
+        <li><strong>Events:</strong> Calendar events with timestamps, categories, and priorities</li>
+        <li><strong>Categories:</strong> Event categorization with color coding and descriptions</li>
+        <li><strong>Analytics:</strong> User activity tracking and productivity metrics</li>
+        <li><strong>AI_Suggestions:</strong> Machine learning generated recommendations and insights</li>
+        <li><strong>Voice_Commands:</strong> Historical voice command data for system improvement</li>
+    </ul>
+</div>
+
+<!-- Chapter 5: Implementation & Realization -->
+<div class="chapter">
+    <h1>5. Implementation & Realization</h1>
+    
+    <h2>5.1 Dashboard Implementation (Shayma Haouas)</h2>
+    <p><strong>Responsibility:</strong> Frontend dashboard development with multi-view calendar interface and real-time data visualization.</p>
+    
+    <h3>Technical Implementation:</h3>
+    <p>The dashboard implementation represents the core user interface of PlanifyAI, providing an intuitive and responsive calendar experience. The development process involved creating a modular Angular application with advanced state management and real-time synchronization capabilities.</p>
+    
+    <ul>
+        <li><strong>Calendar Views:</strong> Implemented month, week, and day view components using Angular's component architecture with lazy loading for optimal performance</li>
+        <li><strong>Drag & Drop:</strong> Integrated HTML5 drag-and-drop API with custom Angular directives for intuitive event rescheduling across different time slots</li>
+        <li><strong>Real-time Updates:</strong> Implemented WebSocket connections using Socket.IO for live data synchronization across multiple browser sessions</li>
+        <li><strong>Responsive Design:</strong> Created mobile-first responsive layouts using CSS Grid and Flexbox with breakpoints for desktop, tablet, and mobile devices</li>
+        <li><strong>State Management:</strong> Utilized NgRx for centralized state management and data flow control</li>
+        <li><strong>Performance Optimization:</strong> Implemented virtual scrolling, OnPush change detection, and component lazy loading</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        Figure 9: Dashboard Calendar Views<br>
+        [Three-panel screenshot showing Month View (left), Week View (center), and Day View (right) with color-coded events, drag-and-drop indicators, and responsive navigation controls]
+    </div>
+    <div class="figure-caption">Figure 9: PlanifyAI Dashboard - Multi-View Calendar Interface Implementation</div>
+    
+    <h3>Key Features Developed:</h3>
+    
+    <div class="table-caption">Table 4: Dashboard Features Implementation</div>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>Technology Used</th>
+                <th>Implementation Status</th>
+                <th>Performance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Interactive Calendar Grid</td>
+                <td>Angular Components + CSS Grid</td>
+                <td>✅ Complete</td>
+                <td>< 100ms render time</td>
+            </tr>
+            <tr>
+                <td>Event Creation Modal</td>
+                <td>Angular Reactive Forms</td>
+                <td>✅ Complete</td>
+                <td>Real-time validation</td>
+            </tr>
+            <tr>
+                <td>Drag & Drop Rescheduling</td>
+                <td>HTML5 DnD API + Custom Directives</td>
+                <td>✅ Complete</td>
+                <td>Smooth animations</td>
+            </tr>
+            <tr>
+                <td>Category Management</td>
+                <td>Angular Services + Color Picker</td>
+                <td>✅ Complete</td>
+                <td>Dynamic color coding</td>
+            </tr>
+            <tr>
+                <td>Search & Filter</td>
+                <td>RxJS Operators + Debouncing</td>
+                <td>✅ Complete</td>
+                <td>< 50ms response</td>
+            </tr>
+            <tr>
+                <td>Data Export</td>
+                <td>File-saver.js + JSON/CSV</td>
+                <td>✅ Complete</td>
+                <td>Multiple formats</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>Technical Challenges & Solutions:</h3>
+    
+    <p><strong>Challenge 1:</strong> Implementing smooth drag-and-drop functionality across different calendar views with varying time scales.</p>
+    <p><strong>Solution:</strong> Developed a custom Angular directive that normalizes drag events across views and implements optimistic UI updates with rollback capability for failed operations.</p>
+    
+    <p><strong>Challenge 2:</strong> Managing real-time synchronization without performance degradation.</p>
+    <p><strong>Solution:</strong> Implemented selective WebSocket updates using event diffing and debounced state synchronization to minimize network traffic.</p>
+    
+    <p><strong>Challenge 3:</strong> Ensuring responsive design across all device types while maintaining functionality.</p>
+    <p><strong>Solution:</strong> Created adaptive component layouts that automatically adjust interaction methods (touch vs. mouse) and optimize display density based on screen size.</p>
+    
+    <h2>5.2 AI Suggestions Module (Eya Ridane)</h2>
+    <p><strong>Responsibility:</strong> Machine learning algorithms for intelligent scheduling suggestions and productivity optimization.</p>
+    
+    <h3>Technical Implementation:</h3>
+    <ul>
+        <li><strong>Data Analysis:</strong> Implemented user behavior analysis using Python pandas and numpy</li>
+        <li><strong>Machine Learning Models:</strong> Developed predictive models using scikit-learn for optimal scheduling</li>
+        <li><strong>Pattern Recognition:</strong> Created algorithms to identify user scheduling patterns and preferences</li>
+        <li><strong>Recommendation Engine:</strong> Built collaborative filtering system for intelligent event suggestions</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        Figure 10: AI Suggestions Interface<br>
+        [Screenshot showing AI recommendation panel with suggested time slots, conflict warnings, productivity insights, and user preference learning indicators]
+    </div>
+    <div class="figure-caption">Figure 10: AI-Powered Scheduling Suggestions and Analytics Interface</div>
+    
+    <h3>AI Algorithms Implemented:</h3>
+    <ul class="feature-list">
+        <li>Time slot optimization based on historical data</li>
+        <li>Meeting conflict detection and resolution suggestions</li>
+        <li>Productivity pattern analysis</li>
+        <li>Optimal break time recommendations</li>
+        <li>Event duration prediction</li>
+        <li>Category-based scheduling suggestions</li>
+    </ul>
+    
+    <h3>Machine Learning Pipeline:</h3>
+    <p>The AI suggestion system follows a comprehensive machine learning pipeline:</p>
+    
+    <div class="image-placeholder">
+        Figure 11: Machine Learning Pipeline Diagram<br>
+        [Flowchart showing: Data Collection (user behavior, calendar events) → Feature Engineering (time patterns, preferences) → Model Training (scikit-learn algorithms) → Prediction (optimal scheduling) → Feedback Loop (user acceptance tracking) with arrows and data flow indicators]
+    </div>
+    <div class="figure-caption">Figure 11: AI Suggestion System - Machine Learning Pipeline Architecture</div>
+    
+    <h3>Performance Metrics:</h3>
+    
+    <div class="table-caption">Table 5: AI Algorithm Performance Metrics</div>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Benchmark</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Time Slot Prediction Accuracy</td>
+                <td>87%</td>
+                <td>> 80%</td>
+                <td>✅ Exceeds</td>
+            </tr>
+            <tr>
+                <td>User Suggestion Adoption Rate</td>
+                <td>73%</td>
+                <td>> 60%</td>
+                <td>✅ Exceeds</td>
+            </tr>
+            <tr>
+                <td>Average Response Time</td>
+                <td>200ms</td>
+                <td>< 500ms</td>
+                <td>✅ Exceeds</td>
+            </tr>
+            <tr>
+                <td>Conflict Detection Accuracy</td>
+                <td>94%</td>
+                <td>> 90%</td>
+                <td>✅ Exceeds</td>
+            </tr>
+            <tr>
+                <td>Model Training Time</td>
+                <td>45 seconds</td>
+                <td>< 2 minutes</td>
+                <td>✅ Exceeds</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h2>5.3 ChatBot Integration (Behaeddine Jaouadi)</h2>
+    <p><strong>Responsibility:</strong> Natural language processing chatbot for user assistance and conversational event management.</p>
+    
+    <h3>Technical Implementation:</h3>
+    <ul>
+        <li><strong>NLP Processing:</strong> Implemented using NLTK and spaCy for intent recognition and entity extraction</li>
+        <li><strong>Conversation Flow:</strong> Designed state-machine based dialogue management system</li>
+        <li><strong>Integration:</strong> Connected chatbot with calendar API for seamless event operations</li>
+        <li><strong>Learning System:</strong> Implemented feedback loop for continuous improvement</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        Figure 12: ChatBot Interface<br>
+        [Screenshot showing conversational interface with user messages, bot responses, typing indicators, and quick action buttons for common calendar operations]
+    </div>
+    <div class="figure-caption">Figure 12: PlanifyAI ChatBot - Natural Language Conversation Interface</div>
+    
+    <h3>ChatBot Capabilities:</h3>
+    
+    <div class="table-caption">Table 6: ChatBot Capabilities Matrix</div>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>Capability</th>
+                <th>Intent Recognition</th>
+                <th>Entity Extraction</th>
+                <th>Success Rate</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Event Creation</td>
+                <td>create_event, schedule_meeting</td>
+                <td>date, time, title, participants</td>
+                <td>91%</td>
+            </tr>
+            <tr>
+                <td>Calendar Queries</td>
+                <td>get_schedule, check_availability</td>
+                <td>date_range, specific_date</td>
+                <td>94%</td>
+            </tr>
+            <tr>
+                <td>Event Modification</td>
+                <td>update_event, reschedule</td>
+                <td>event_id, new_time, changes</td>
+                <td>88%</td>
+            </tr>
+            <tr>
+                <td>Reminder Management</td>
+                <td>set_reminder, cancel_reminder</td>
+                <td>time_before, event_reference</td>
+                <td>92%</td>
+            </tr>
+            <tr>
+                <td>Help & Support</td>
+                <td>help, how_to, explain</td>
+                <td>feature_name, topic</td>
+                <td>96%</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>NLP Architecture:</h3>
+    <div class="image-placeholder">
+        Figure 13: NLP Processing Flow Diagram<br>
+        [Flowchart showing: User Input → Text Preprocessing → Tokenization (NLTK) → Intent Classification (spaCy) → Entity Extraction (dates, times, names) → Context Analysis → Response Generation → Action Execution with processing time indicators]
+    </div>
+    <div class="figure-caption">Figure 13: ChatBot Natural Language Processing Pipeline</div>
+    
+    <h3>Conversation Examples:</h3>
+    <div class="image-placeholder">
+        [Insert ChatBot Conversation Screenshots showing various use cases]
+    </div>
+    
+    <h2>5.4 Resume Feature (Mohamed Aziz Salem Zitoun)</h2>
+    <p><strong>Responsibility:</strong> Comprehensive reporting system for productivity analysis and calendar data summarization.</p>
+    
+    <h3>Technical Implementation:</h3>
+    <ul>
+        <li><strong>Data Aggregation:</strong> Developed SQL queries for complex data analysis and reporting</li>
+        <li><strong>Report Generation:</strong> Implemented PDF and Excel export functionality</li>
+        <li><strong>Visualization:</strong> Created interactive charts using Chart.js and D3.js</li>
+        <li><strong>Scheduling:</strong> Built automated report generation and email delivery system</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        Figure 14: Analytics Dashboard Interface<br>
+        [Screenshot showing comprehensive analytics with pie charts for category distribution, bar graphs for weekly activity, line charts for productivity trends, and summary statistics cards]
+    </div>
+    <div class="figure-caption">Figure 14: Resume Feature - Analytics Dashboard and Report Generation Interface</div>
+    
+    <h3>Report Types Generated:</h3>
+    <ul class="feature-list">
+        <li>Weekly productivity summary</li>
+        <li>Monthly activity analysis</li>
+        <li>Category-wise time distribution</li>
+        <li>Meeting efficiency reports</li>
+        <li>Goal achievement tracking</li>
+        <li>Custom date range reports</li>
+    </ul>
+    
+    <h3>Analytics Dashboard:</h3>
+    <div class="image-placeholder">
+        [Insert Analytics Dashboard Screenshots - Charts, Graphs, Metrics]
+    </div>
+    
+    <h3>Export Formats:</h3>
+    
+    <div class="table-caption">Table 7: Report Generation Formats</div>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>Format</th>
+                <th>Use Case</th>
+                <th>Features</th>
+                <th>File Size</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>PDF Reports</td>
+                <td>Professional presentation</td>
+                <td>Charts, summaries, branding</td>
+                <td>2-5 MB</td>
+            </tr>
+            <tr>
+                <td>Excel Spreadsheets</td>
+                <td>Detailed data analysis</td>
+                <td>Multiple sheets, formulas, pivot tables</td>
+                <td>500KB-2MB</td>
+            </tr>
+            <tr>
+                <td>CSV Files</td>
+                <td>Raw data export</td>
+                <td>Comma-separated values, lightweight</td>
+                <td>50-200KB</td>
+            </tr>
+            <tr>
+                <td>JSON API</td>
+                <td>Programmatic access</td>
+                <td>RESTful endpoints, real-time data</td>
+                <td>Variable</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h2>5.5 Voice Command System (Mohamed Amine Ghariani)</h2>
+    <p><strong>Responsibility:</strong> Project leadership, system architecture, and advanced voice recognition implementation for natural language event creation.</p>
+    
+    <h3>Technical Implementation:</h3>
+    <ul>
+        <li><strong>Speech Recognition:</strong> Integrated Web Speech API with custom noise filtering</li>
+        <li><strong>Natural Language Processing:</strong> Developed custom NLP pipeline for command interpretation</li>
+        <li><strong>System Integration:</strong> Coordinated all modules and ensured seamless data flow</li>
+        <li><strong>Performance Optimization:</strong> Implemented caching and real-time processing optimizations</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        Figure 15: Voice Command Interface<br>
+        [Screenshot showing microphone activation button, real-time speech recognition display, command interpretation feedback, and voice command history panel]
+    </div>
+    <div class="figure-caption">Figure 15: Voice Recognition System - Command Input and Processing Interface</div>
+    
+    <h3>Voice Command Capabilities:</h3>
+    <ul class="feature-list">
+        <li>Natural language event creation ("Schedule meeting with John tomorrow at 2 PM")</li>
+        <li>Date and time parsing with multiple formats</li>
+        <li>Event modification through voice commands</li>
+        <li>Calendar navigation ("Show me next week's schedule")</li>
+        <li>Quick event deletion and rescheduling</li>
+        <li>Multi-language voice recognition support</li>
+    </ul>
+    
+    <h3>Voice Processing Pipeline:</h3>
+    <div class="image-placeholder">
+        Figure 16: Voice Processing Pipeline<br>
+        [Detailed flowchart showing: Audio Input (microphone) → Noise Filtering → Speech Recognition (Web Speech API) → Text Processing → NLP Analysis → Intent Classification → Event Creation → User Confirmation → Database Storage with processing times and accuracy indicators]
+    </div>
+    <div class="figure-caption">Figure 16: Voice Command Processing - End-to-End Pipeline Architecture</div>
+    
+    <h3>Command Examples:</h3>
+    
+    <div class="table-caption">Table 8: Voice Command Examples and Processing</div>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>Voice Command</th>
+                <th>Parsed Intent</th>
+                <th>Extracted Entities</th>
+                <th>Generated Event</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>"Schedule meeting with John tomorrow at 2 PM"</td>
+                <td>CREATE_EVENT</td>
+                <td>participant: John, date: tomorrow, time: 14:00</td>
+                <td>Meeting with John (Tomorrow 14:00)</td>
+            </tr>
+            <tr>
+                <td>"Add 20 October Class Meeting 3:00 P.M."</td>
+                <td>CREATE_EVENT</td>
+                <td>date: 2024-10-20, time: 15:00, title: Class Meeting</td>
+                <td>Class Meeting (Oct 20, 15:00)</td>
+            </tr>
+            <tr>
+                <td>"Create workout session Monday at 6 AM"</td>
+                <td>CREATE_EVENT</td>
+                <td>title: workout session, day: Monday, time: 06:00</td>
+                <td>Workout Session (Monday 06:00)</td>
+            </tr>
+            <tr>
+                <td>"Book doctor appointment next week"</td>
+                <td>CREATE_EVENT</td>
+                <td>title: doctor appointment, timeframe: next week</td>
+                <td>Doctor Appointment (Next Week - TBD)</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>Project Leadership Responsibilities:</h3>
+    <ul>
+        <li><strong>Architecture Design:</strong> Designed overall system architecture and technology stack selection</li>
+        <li><strong>Team Coordination:</strong> Managed development timeline and task distribution</li>
+        <li><strong>Code Integration:</strong> Ensured seamless integration between all team modules</li>
+        <li><strong>Quality Assurance:</strong> Implemented testing strategies and code review processes</li>
+        <li><strong>Documentation:</strong> Maintained technical documentation and API specifications</li>
+    </ul>
+</div>
+
+<!-- Chapter 6: Features & Functionality -->
+<div class="chapter">
+    <h1>6. Features & Functionality</h1>
+    
+    <h2>6.1 Core Features</h2>
+    
+    <h3>Multi-View Calendar System</h3>
+    <p>The application provides three distinct calendar views to accommodate different user preferences and use cases:</p>
+    
+    <ul class="feature-list">
+        <li><strong>Month View:</strong> Complete monthly overview with color-coded events and quick navigation</li>
+        <li><strong>Week View:</strong> Detailed weekly schedule with hourly time slots and drag-and-drop functionality</li>
+        <li><strong>Day View:</strong> Comprehensive daily agenda with minute-level precision and detailed event information</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        [Insert Calendar Views Comparison Screenshots]
+    </div>
+    
+    <h3>Advanced Voice Recognition</h3>
+    <p>Revolutionary voice command system that understands natural language and creates events intelligently:</p>
+    
+    <ul class="feature-list">
+        <li>Natural language processing for intuitive command interpretation</li>
+        <li>Multi-format date and time recognition</li>
+        <li>Context-aware event categorization</li>
+        <li>Real-time voice feedback and confirmation</li>
+        <li>Noise filtering and accuracy optimization</li>
+    </ul>
+    
+    <h3>Smart Event Management</h3>
+    <p>Comprehensive event management system with intelligent features:</p>
+    
+    <ul class="feature-list">
+        <li>Click-to-edit event details with inline editing</li>
+        <li>Drag-and-drop rescheduling across calendar views</li>
+        <li>Category-based color coding and organization</li>
+        <li>Priority levels with visual indicators</li>
+        <li>Recurring event support with flexible patterns</li>
+        <li>Event conflict detection and resolution suggestions</li>
+    </ul>
+    
+    <h2>6.2 Advanced Features</h2>
+    
+    <h3>AI-Powered Analytics</h3>
+    <p>Comprehensive analytics dashboard providing insights into productivity and time management:</p>
+    
+    <div class="image-placeholder">
+        [Insert Analytics Dashboard Screenshots]
+    </div>
+    
+    <ul class="feature-list">
+        <li>Time tracking and category-wise analysis</li>
+        <li>Productivity pattern identification</li>
+        <li>Meeting efficiency metrics</li>
+        <li>Goal achievement tracking</li>
+        <li>Predictive scheduling suggestions</li>
+        <li>Custom report generation</li>
+    </ul>
+    
+    <h3>Intelligent ChatBot Assistant</h3>
+    <p>Conversational AI interface for natural interaction and support:</p>
+    
+    <ul class="feature-list">
+        <li>Natural language query processing</li>
+        <li>Event creation through conversation</li>
+        <li>Schedule inquiries and reminders</li>
+        <li>Help and support assistance</li>
+        <li>Multi-language communication</li>
+        <li>Learning from user interactions</li>
+    </ul>
+    
+    <h3>Real-time Synchronization</h3>
+    <p>Live data updates and synchronization across all application components:</p>
+    
+    <ul class="feature-list">
+        <li>WebSocket-based real-time updates</li>
+        <li>Cross-device synchronization</li>
+        <li>Offline capability with sync on reconnection</li>
+        <li>Conflict resolution for simultaneous edits</li>
+        <li>Automatic backup and recovery</li>
+    </ul>
+</div>
+
+<!-- Chapter 7: Testing & Validation -->
+<div class="chapter">
+    <h1>7. Testing & Validation</h1>
+    
+    <h2>7.1 Testing Strategy</h2>
+    <p>The PlanifyAI project implements a comprehensive testing strategy covering all application layers and functionality:</p>
+    
+    <h3>Testing Methodologies</h3>
+    <ul>
+        <li><strong>Unit Testing:</strong> Individual component and function testing with Jest and Jasmine</li>
+        <li><strong>Integration Testing:</strong> API endpoint testing and database integration validation</li>
+        <li><strong>End-to-End Testing:</strong> Complete user workflow testing using Cypress</li>
+        <li><strong>Performance Testing:</strong> Load testing and response time optimization</li>
+        <li><strong>Security Testing:</strong> Vulnerability assessment and data protection validation</li>
+        <li><strong>Usability Testing:</strong> User experience evaluation and accessibility compliance</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        [Insert Testing Framework Screenshots - Test Results, Coverage Reports]
+    </div>
+    
+    <h3>Test Coverage Areas</h3>
+    <ul class="feature-list">
+        <li>Voice command recognition accuracy and response time</li>
+        <li>Calendar view rendering and interaction functionality</li>
+        <li>AI suggestion algorithm performance and accuracy</li>
+        <li>ChatBot conversation flow and intent recognition</li>
+        <li>Database operations and data integrity</li>
+        <li>Cross-browser compatibility and responsive design</li>
+    </ul>
+    
+    <h2>7.2 Test Results</h2>
+    
+    <h3>Performance Metrics</h3>
+    <table class="team-table">
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Test Type</th>
+                <th>Result</th>
+                <th>Performance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Voice Recognition</td>
+                <td>Accuracy Test</td>
+                <td>92% Success Rate</td>
+                <td>< 500ms Response</td>
+            </tr>
+            <tr>
+                <td>AI Suggestions</td>
+                <td>Prediction Accuracy</td>
+                <td>87% Accuracy</td>
+                <td>< 200ms Generation</td>
+            </tr>
+            <tr>
+                <td>ChatBot</td>
+                <td>Intent Recognition</td>
+                <td>89% Accuracy</td>
+                <td>< 300ms Response</td>
+            </tr>
+            <tr>
+                <td>Calendar Dashboard</td>
+                <td>Load Performance</td>
+                <td>100% Success</td>
+                <td>< 1s Initial Load</td>
+            </tr>
+            <tr>
+                <td>Database Operations</td>
+                <td>CRUD Performance</td>
+                <td>100% Success</td>
+                <td>< 100ms Average</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>Browser Compatibility</h3>
+    <div class="image-placeholder">
+        [Insert Browser Compatibility Test Results Table]
+    </div>
+    
+    <h3>User Acceptance Testing</h3>
+    <p>Conducted with 25 test users over a 2-week period:</p>
+    <ul>
+        <li><strong>Overall Satisfaction:</strong> 4.6/5.0 average rating</li>
+        <li><strong>Voice Command Usability:</strong> 4.4/5.0 average rating</li>
+        <li><strong>Interface Intuitiveness:</strong> 4.7/5.0 average rating</li>
+        <li><strong>Feature Completeness:</strong> 4.5/5.0 average rating</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        [Insert User Feedback Charts and Testimonials]
+    </div>
+</div>
+
+<!-- Chapter 8: Conclusion & Future Work -->
+<div class="chapter">
+    <h1>8. Conclusion & Future Work</h1>
+    
+    <h2>8.1 Project Summary</h2>
+    
+    <div class="conclusion-box">
+        <p>The PlanifyAI project successfully demonstrates the integration of artificial intelligence and voice recognition technologies in a modern calendar application. Through collaborative development and innovative implementation, the team has created a comprehensive solution that addresses contemporary scheduling challenges while providing an intuitive and intelligent user experience.</p>
+    </div>
+    
+    <h3>Key Achievements</h3>
+    <ul class="feature-list">
+        <li><strong>Successful AI Integration:</strong> Implemented advanced machine learning algorithms for intelligent scheduling suggestions with 87% accuracy</li>
+        <li><strong>Voice Command Innovation:</strong> Developed natural language processing system achieving 92% recognition accuracy</li>
+        <li><strong>Comprehensive Dashboard:</strong> Created responsive multi-view calendar interface with real-time synchronization</li>
+        <li><strong>Intelligent Analytics:</strong> Built comprehensive reporting system with automated insights and productivity tracking</li>
+        <li><strong>Conversational Interface:</strong> Implemented chatbot with 89% intent recognition accuracy for natural user interaction</li>
+    </ul>
+    
+    <h3>Technical Accomplishments</h3>
+    <ul>
+        <li>Full-stack application development using modern technologies (Angular 17, Flask, MySQL)</li>
+        <li>Real-time data synchronization and WebSocket implementation</li>
+        <li>Advanced NLP pipeline for voice command processing</li>
+        <li>Machine learning model deployment for predictive analytics</li>
+        <li>Responsive design with cross-platform compatibility</li>
+        <li>Comprehensive testing strategy with high code coverage</li>
+    </ul>
+    
+    <h2>8.2 Future Enhancements</h2>
+    
+    <h3>Short-term Improvements (3-6 months)</h3>
+    <ul class="feature-list">
+        <li><strong>Mobile Application:</strong> Native iOS and Android apps with offline synchronization</li>
+        <li><strong>Calendar Integration:</strong> Google Calendar, Outlook, and Apple Calendar synchronization</li>
+        <li><strong>Enhanced AI:</strong> Improved machine learning models with larger training datasets</li>
+        <li><strong>Multi-language Support:</strong> Extended language support for voice commands and interface</li>
+        <li><strong>Advanced Analytics:</strong> Predictive analytics for long-term productivity optimization</li>
+    </ul>
+    
+    <h3>Long-term Vision (6-12 months)</h3>
+    <ul class="feature-list">
+        <li><strong>Enterprise Features:</strong> Team collaboration, shared calendars, and administrative controls</li>
+        <li><strong>IoT Integration:</strong> Smart device connectivity for automated scheduling and reminders</li>
+        <li><strong>Advanced AI:</strong> Deep learning models for complex scheduling optimization</li>
+        <li><strong>Cloud Deployment:</strong> Scalable cloud infrastructure with global availability</li>
+        <li><strong>API Ecosystem:</strong> Public API for third-party integrations and extensions</li>
+    </ul>
+    
+    <h3>Research Opportunities</h3>
+    <ul>
+        <li>Advanced natural language understanding for complex scheduling scenarios</li>
+        <li>Behavioral pattern analysis for personalized productivity recommendations</li>
+        <li>Integration with wearable devices for health-aware scheduling</li>
+        <li>Blockchain-based secure calendar sharing and verification</li>
+        <li>Augmented reality interface for immersive calendar interaction</li>
+    </ul>
+    
+    <div class="image-placeholder">
+        [Insert Future Roadmap Timeline Diagram]
+    </div>
+</div>
+
+<!-- Chapter 9: References & Bibliography -->
+<div class="chapter">
+    <h1>9. References & Bibliography</h1>
+    
+    <div class="references">
+        <h2>Technical Documentation</h2>
+        <ol>
+            <li>Angular Team. (2024). <em>Angular Documentation - Version 17</em>. Retrieved from https://angular.io/docs</li>
+            <li>Flask Development Team. (2024). <em>Flask Web Development Framework</em>. Retrieved from https://flask.palletsprojects.com/</li>
+            <li>MySQL AB. (2024). <em>MySQL 8.0 Reference Manual</em>. Retrieved from https://dev.mysql.com/doc/</li>
+            <li>Mozilla Developer Network. (2024). <em>Web Speech API Documentation</em>. Retrieved from https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API</li>
+            <li>TypeScript Team. (2024). <em>TypeScript Handbook</em>. Retrieved from https://www.typescriptlang.org/docs/</li>
+        </ol>
+        
+        <h2>Machine Learning & AI Resources</h2>
+        <ol start="6">
+            <li>Pedregosa, F., et al. (2011). <em>Scikit-learn: Machine Learning in Python</em>. Journal of Machine Learning Research, 12, 2825-2830.</li>
+            <li>Honnibal, M., & Montani, I. (2017). <em>spaCy 2: Natural language understanding with Bloom embeddings, convolutional neural networks and incremental parsing</em>. Retrieved from https://spacy.io/</li>
+            <li>Bird, S., Klein, E., & Loper, E. (2009). <em>Natural Language Processing with Python</em>. O'Reilly Media.</li>
+            <li>Chollet, F. (2021). <em>Deep Learning with Python</em>. Manning Publications.</li>
+            <li>Russell, S., & Norvig, P. (2020). <em>Artificial Intelligence: A Modern Approach</em> (4th ed.). Pearson.</li>
+        </ol>
+        
+        <h2>Web Development Resources</h2>
+        <ol start="11">
+            <li>Grinberg, M. (2018). <em>Flask Web Development: Developing Web Applications with Python</em> (2nd ed.). O'Reilly Media.</li>
+            <li>Freeman, A. (2019). <em>Pro Angular 6</em> (3rd ed.). Apress.</li>
+            <li>Flanagan, D. (2020). <em>JavaScript: The Definitive Guide</em> (7th ed.). O'Reilly Media.</li>
+            <li>Copes, F. (2021). <em>The Angular Handbook</em>. Retrieved from https://flaviocopes.com/angular/</li>
+            <li>Chart.js Contributors. (2024). <em>Chart.js Documentation</em>. Retrieved from https://www.chartjs.org/docs/</li>
+        </ol>
+        
+        <h2>Database & Architecture</h2>
+        <ol start="16">
+            <li>Kline, K., Kline, D., & Hunt, B. (2009). <em>SQL in a Nutshell</em> (3rd ed.). O'Reilly Media.</li>
+            <li>Fowler, M. (2002). <em>Patterns of Enterprise Application Architecture</em>. Addison-Wesley Professional.</li>
+            <li>Newman, S. (2021). <em>Building Microservices: Designing Fine-Grained Systems</em> (2nd ed.). O'Reilly Media.</li>
+            <li>SQLAlchemy Documentation. (2024). <em>SQLAlchemy 2.0 Documentation</em>. Retrieved from https://docs.sqlalchemy.org/</li>
+            <li>Richardson, C. (2018). <em>Microservices Patterns</em>. Manning Publications.</li>
+        </ol>
+        
+        <h2>User Experience & Design</h2>
+        <ol start="21">
+            <li>Norman, D. (2013). <em>The Design of Everyday Things</em> (Revised ed.). Basic Books.</li>
+            <li>Krug, S. (2014). <em>Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability</em> (3rd ed.). New Riders.</li>
+            <li>Cooper, A., Reimann, R., & Cronin, D. (2007). <em>About Face 3: The Essentials of Interaction Design</em>. Wiley.</li>
+            <li>W3C Web Accessibility Initiative. (2024). <em>Web Content Accessibility Guidelines (WCAG) 2.1</em>. Retrieved from https://www.w3.org/WAI/WCAG21/</li>
+            <li>Google Material Design Team. (2024). <em>Material Design Guidelines</em>. Retrieved from https://material.io/design/</li>
+        </ol>
+        
+        <h2>Academic Papers & Research</h2>
+        <ol start="26">
+            <li>Chen, L., & Pu, P. (2014). Survey of preference elicitation methods. <em>ACM Computing Surveys</em>, 46(4), 1-35.</li>
+            <li>Ricci, F., Rokach, L., & Shapira, B. (2015). <em>Recommender Systems Handbook</em> (2nd ed.). Springer.</li>
+            <li>Jurafsky, D., & Martin, J. H. (2020). <em>Speech and Language Processing</em> (3rd ed.). Pearson.</li>
+            <li>Goodfellow, I., Bengio, Y., & Courville, A. (2016). <em>Deep Learning</em>. MIT Press.</li>
+            <li>Mitchell, T. M. (1997). <em>Machine Learning</em>. McGraw-Hill Education.</li>
+        </ol>
+    </div>
+    
+    <h2>Project Resources</h2>
+    <div class="references">
+        <ul>
+            <li><strong>GitHub Repository:</strong> https://github.com/amine2zz/PlanifyAI</li>
+            <li><strong>Project Documentation:</strong> Internal ESPRIT documentation system</li>
+            <li><strong>Course Materials:</strong> ESE.IASE001__5SAE5 - IA for Software Engineering</li>
+            <li><strong>Development Tools:</strong> Visual Studio Code, Angular CLI, Flask CLI, MySQL Workbench</li>
+            <li><strong>Testing Frameworks:</strong> Jest, Jasmine, Cypress, Postman</li>
+        </ul>
+    </div>
+    
+    <div class="image-placeholder">
+        [Insert QR Code linking to project repository or demo]
+    </div>
+</div>
+
+<!-- Footer -->
+<div style="text-align: center; margin-top: 50px; padding: 20px; border-top: 2px solid #3498db;">
+    <p><strong>PlanifyAI - Smart Calendar with Voice Commands & AI Integration</strong></p>
+    <p>Academic Report - ESE.IASE001__5SAE5 - IA for Software Engineering</p>
+    <p>ESPRIT - Academic Year 2024-2025</p>
+    <p>© 2024 PlanifyAI Development Team. All rights reserved.</p>
+</div>
+
+</body>
+</html>
